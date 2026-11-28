@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "build": "tsc --noEmit",
-    "demo": "npx ts-node --esm src/demo.ts",
     "demo:cjs": "npx ts-node src/demo.ts",
-    "demo": "npx ts-node src/demo.ts"
+    "demo": "npx ts-node src/demo.ts",
+    "test": "node --require ts-node/register tests/run.ts"
   },
   "dependencies": {
     "express": "^4.18.2",
