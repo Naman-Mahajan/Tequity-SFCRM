@@ -8,8 +8,10 @@
   },
   "scripts": {
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
+    "start:fakesf": "node dist/src/fakeSfServer.js",
     "dev": "ts-node src/server.ts",
+    "dev:fakesf": "ts-node src/fakeSfServer.ts",
     "demo": "ts-node src/demo.ts",
     "test": "node --require ts-node/register tests/run.ts"
   },

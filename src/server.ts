@@ -44,7 +44,8 @@ const worker = new SyncWorker({
 worker.start();
 
 // ── Start listening ───────────────────────────────────────────────────────────
-const PORT = config.portalPort;
+// Render injects PORT automatically; fall back to config for local dev
+const PORT = parseInt(process.env.PORT ?? String(config.portalPort), 10);
 app.listen(PORT, () => {
   console.log(`[Server] Portal API listening on port ${PORT}`);
   console.log(`[Server] SF base URL : ${config.sfBaseUrl}`);
