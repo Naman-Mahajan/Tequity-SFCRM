@@ -1,0 +1,4 @@
+node_modules/
+dist/
+outbox.json
+*.js.map

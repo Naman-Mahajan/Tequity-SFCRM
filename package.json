@@ -1,0 +1,23 @@
+{
+  "name": "salesforce-portal-sync",
+  "version": "1.0.0",
+  "description": "Two-way sync between Salesforce CRM and the Tequity operations portal",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "demo": "npx ts-node --esm src/demo.ts",
+    "demo:cjs": "npx ts-node src/demo.ts",
+    "demo": "npx ts-node src/demo.ts"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.5",
+    "@types/uuid": "^9.0.7",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}
