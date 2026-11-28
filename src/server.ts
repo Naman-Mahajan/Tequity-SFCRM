@@ -27,6 +27,22 @@ import { SyncWorker } from "./syncWorker";
 const app = express();
 app.use(express.json());
 
+// ── Root route ────────────────────────────────────────────────────────────────
+app.get("/", (_req, res) => {
+  res.json({
+    service: "Salesforce ↔ Portal Sync API",
+    status: "running",
+    endpoints: {
+      health:        "GET  /health",
+      webhooks:      "POST /webhooks/salesforce",
+      editRecord:    "PATCH /api/records/:type/:id",
+      getRecord:     "GET  /api/records/:type/:id",
+      stats:         "GET  /api/stats",
+    },
+    fakeSalesforce: process.env.SF_BASE_URL,
+  });
+});
+
 // ── Health check (Render requires a responding HTTP endpoint) ─────────────────
 app.get("/health", (_req, res) => {
   res.json({ status: "ok", ts: new Date().toISOString() });
@@ -44,7 +60,6 @@ const worker = new SyncWorker({
 worker.start();
 
 // ── Start listening ───────────────────────────────────────────────────────────
-// Render injects PORT automatically; fall back to config for local dev
 const PORT = parseInt(process.env.PORT ?? String(config.portalPort), 10);
 app.listen(PORT, () => {
   console.log(`[Server] Portal API listening on port ${PORT}`);
