@@ -16,6 +16,23 @@
 import express from "express";
 import { fakeSfApp } from "./fakeSalesforce";
 
+// Root route — browser pe click karne pe info dikhe
+fakeSfApp.get("/", (_req, res) => {
+  res.json({
+    service: "Fake Salesforce CRM API",
+    status: "running",
+    portalWebhookUrl: process.env.PORTAL_WEBHOOK_URL ?? "(not set)",
+    endpoints: {
+      createRecord: "POST /admin/create",
+      goOffline:    "POST /admin/down",
+      goOnline:     "POST /admin/up",
+      listRecords:  "GET  /admin/records",
+      getRecord:    "GET  /sobjects/:type/:id",
+      updateRecord: "PATCH /sobjects/:type/:id",
+    },
+  });
+});
+
 // fakeSalesforce.ts already builds the full express app — we just need to
 // listen on the correct port that Render injects.
 const PORT = parseInt(process.env.PORT ?? "3001", 10);
